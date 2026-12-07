@@ -24,4 +24,4 @@ def calc_median(data, column):
     """
     if column not in data.columns:
         raise KeyError(f"Столбец не найден: {column}")
-    return float(data[column].median()) 
+    return float(data[column].median())
