@@ -2,7 +2,7 @@
 import pandas as pd
 import pytest
 
-from src.analyze import basic_stats
+from src.analyze import basic_stats, calc_median
 
 
 def test_basic_stats_simple():
@@ -18,3 +18,14 @@ def test_basic_stats_missing_column():
     data = pd.DataFrame({"x": [1, 2]})
     with pytest.raises(KeyError):
         basic_stats(data, "y")
+
+
+def test_calc_median_simple():
+    data = pd.DataFrame({"x": [1, 2, 100]})
+    assert calc_median(data, "x") == 2.0
+
+
+def test_calc_median_missing_column():
+    data = pd.DataFrame({"x": [1, 2]})
+    with pytest.raises(KeyError):
+        calc_median(data, "y")

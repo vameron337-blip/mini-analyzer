@@ -15,3 +15,13 @@ def basic_stats(data, column):
         "max": float(values.max()),
         "count": int(values.count()),
     }
+
+
+def calc_median(data, column):
+    """Возвращает медиану по столбцу.
+
+    При отсутствии столбца поднимает KeyError.
+    """
+    if column not in data.columns:
+        raise KeyError(f"Столбец не найден: {column}")
+    return float(data[column].median()) 
