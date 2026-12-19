@@ -62,3 +62,8 @@ mini-analyzer/
 - [Архитектура](docs/architecture.md)
 - [Ретроспектива](docs/retro.md)
 - [Настройка Git](docs/git-setup.md)
+
+
+
+## Автор
+Выполнил: Дранев Владимер, группа 2ИИ2
