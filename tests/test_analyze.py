@@ -29,3 +29,9 @@ def test_calc_median_missing_column():
     data = pd.DataFrame({"x": [1, 2]})
     with pytest.raises(KeyError):
         calc_median(data, "y")
+
+
+def test_basic_stats_negative():
+    data = pd.DataFrame({"x": [-10, -5, 0]})
+    r = basic_stats(data, "x")
+    assert r["mean"] == -5 and r["min"] == -10 and r["max"] == 0
